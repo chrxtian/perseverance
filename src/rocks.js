@@ -49,6 +49,8 @@ export function createRocks() {
 
   const material = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, flatShading: true });
   const group = new THREE.Group();
+  // Peñascos que el rover no puede atravesar (las rocas pequeñas se pisan)
+  group.userData.colliders = placements.filter((pl) => pl.s >= 0.7).map((pl) => ({ x: pl.x, z: pl.z, r: pl.s * 0.8 }));
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), color = new THREE.Color();
 
   buckets.forEach((list, vi) => {

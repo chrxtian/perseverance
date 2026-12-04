@@ -12,10 +12,16 @@
         position: fixed; inset: 0; pointer-events: none;
         background: radial-gradient(ellipse at center, transparent 55%, rgba(60, 20, 5, 0.35) 100%);
       }
+      .hint {
+        position: fixed; left: 16px; bottom: 14px; max-width: 780px; pointer-events: none;
+        font: 13px/1.4 system-ui, sans-serif; color: rgba(255, 238, 220, 0.85);
+        text-shadow: 0 1px 3px rgba(60, 20, 5, 0.8);
+      }
     </style>
   </head>
   <body>
     <div class="vignette"></div>
+    <div class="hint">W / S: avanzar / retroceder &nbsp;·&nbsp; A / D: girar &nbsp;·&nbsp; T: control de misión &nbsp;·&nbsp; Arrastrar: orbitar &nbsp;·&nbsp; Rueda: zoom &nbsp;·&nbsp; Doble clic: cámara detrás &nbsp;·&nbsp; Clic en un punto brillante: foto</div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

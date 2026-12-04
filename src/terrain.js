@@ -17,6 +17,25 @@ export function heightAt(x, z) {
   return crest * amp + big + fine;
 }
 
+/**
+ * Altura de la malla visible (no de la función continua): interpola los mismos triángulos que
+ * PlaneGeometry, para que el rover y las huellas queden pegados al suelo que se ve.
+ */
+export function groundHeight(x, z) {
+  const cell = SIZE / SEGMENTS, half = SIZE / 2;
+  const gx = (x + half) / cell, gz = (z + half) / cell;
+  const ix = Math.max(0, Math.min(SEGMENTS - 1, Math.floor(gx)));
+  const iz = Math.max(0, Math.min(SEGMENTS - 1, Math.floor(gz)));
+  const u = gx - ix, v = gz - iz;
+  const x0 = -half + ix * cell, z0 = -half + iz * cell;
+  const ha = heightAt(x0, z0), hb = heightAt(x0, z0 + cell);
+  const hc = heightAt(x0 + cell, z0 + cell), hd = heightAt(x0 + cell, z0);
+  return u + v <= 1 ? ha + u * (hd - ha) + v * (hb - ha) : hc + (1 - u) * (hb - hc) + (1 - v) * (hd - hc);
+}
+
+/** Límite jugable del terreno (m desde el centro). */
+export const TERRAIN_LIMIT = SIZE / 2 - 10;
+
 /** Textura periódica de rizado de viento + grano, usada como map y bumpMap. */
 function createRippleTexture(renderer) {
   const N = 512;
