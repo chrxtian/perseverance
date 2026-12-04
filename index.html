@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marte — Jezero</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #c98a5a; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      .vignette {
+        position: fixed; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at center, transparent 55%, rgba(60, 20, 5, 0.35) 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="vignette"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
